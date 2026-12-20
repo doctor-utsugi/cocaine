@@ -5,11 +5,12 @@ Like Amphetamine on macOS, but for the lid.
 
 On KDE, closing the lid is handled by PowerDevil, not by logind, so `systemd-inhibit`
 does nothing there. The widget changes the "When laptop lid closed" action in
-`powerdevilrc` for the AC, Battery and Low Battery profiles (Do nothing or Sleep) and
-asks PowerDevil to reload it, so it applies at once.
+`powerdevilrc` for the AC, Battery and Low Battery profiles (Turn off screen or Sleep)
+and asks PowerDevil to reload it, so it applies at once.
 
 - Padlock with "zz": closing the lid puts the laptop to sleep.
-- Crossed out: closing the lid leaves it running, screen off.
+- Crossed out: closing the lid only turns the screen off; everything keeps running and
+  the screen comes back when the lid opens.
 
 A change made in System Settings → Power Management shows up in the widget within five
 seconds.

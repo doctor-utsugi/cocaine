@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Usage: lidctl.sh status|on|off|toggle. Prints "on" when closing the lid keeps the laptop awake.
-# LidAction in powerdevilrc: 0 = do nothing, 1 = sleep (PowerDevil's default).
+# LidAction in powerdevilrc: 1 = sleep (PowerDevil's default), 64 = turn off screen, 0 = do nothing.
 set -u
 
 get() {
@@ -18,9 +18,9 @@ set_action() {
 }
 
 case "${1:-status}" in
-    on) set_action 0 ;;
+    on) set_action 64 ;;
     off) set_action 1 ;;
-    toggle) if [ "$(get)" = 0 ]; then set_action 1; else set_action 0; fi ;;
+    toggle) if [ "$(get)" = 1 ]; then set_action 64; else set_action 1; fi ;;
 esac
 
-if [ "$(get)" = 0 ]; then echo on; else echo off; fi
+if [ "$(get)" = 1 ]; then echo off; else echo on; fi
