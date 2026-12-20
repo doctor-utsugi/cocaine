@@ -1,0 +1,20 @@
+{
+    "KPlugin": {
+        "Id": "io.github.doctorutsugi.cocaine",
+        "Name": "Cocaine",
+        "Description": "One click to keep the laptop awake with the lid closed",
+        "Icon": "system-suspend-inhibited",
+        "Category": "System Information",
+        "Authors": [
+            {
+                "Name": "doctor-utsugi"
+            }
+        ],
+        "License": "MIT",
+        "Version": "1.0"
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-NotificationArea": "true",
+    "X-Plasma-NotificationAreaCategory": "Hardware"
+}
