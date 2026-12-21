@@ -12,7 +12,7 @@ PlasmoidItem {
     preferredRepresentation: compactRepresentation
     Plasmoid.status: PlasmaCore.Types.ActiveStatus
     Plasmoid.icon: awake ? "system-suspend-inhibited" : "system-suspend-uninhibited"
-    toolTipMainText: awake ? "Lid closed: stays awake" : "Lid closed: sleeps"
+    toolTipMainText: awake ? "Stays awake, lid closed or idle" : "Sleeps as usual"
     toolTipSubText: "Click to toggle"
 
     function run(arg) {
