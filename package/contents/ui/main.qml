@@ -7,12 +7,12 @@ PlasmoidItem {
     id: root
 
     property bool awake: false
-    readonly property string script: Qt.resolvedUrl("../code/lidctl.sh").toString().replace("file://", "")
+    readonly property string script: Qt.resolvedUrl("../code/cocaine.sh").toString().replace("file://", "")
 
     preferredRepresentation: compactRepresentation
     Plasmoid.status: PlasmaCore.Types.ActiveStatus
     Plasmoid.icon: awake ? "system-suspend-inhibited" : "system-suspend-uninhibited"
-    toolTipMainText: awake ? "Stays awake, lid closed or idle" : "Sleeps as usual"
+    toolTipMainText: awake ? "Awake: no sleep, screen stays on" : "Sleeps as usual"
     toolTipSubText: "Click to toggle"
 
     function run(arg) {

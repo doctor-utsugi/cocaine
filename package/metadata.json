@@ -2,7 +2,7 @@
     "KPlugin": {
         "Id": "io.github.doctorutsugi.cocaine",
         "Name": "Cocaine",
-        "Description": "One click to keep the laptop awake, lid closed or idle",
+        "Description": "One click to keep the laptop awake and the screen on",
         "Icon": "system-suspend-inhibited",
         "Category": "System Information",
         "Authors": [

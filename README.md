@@ -1,24 +1,37 @@
 # Cocaine
 
-A Plasma 6 widget that keeps a laptop awake, lid closed or not, toggled with one click.
-Like Amphetamine on macOS.
+A Plasma 6 widget that keeps a laptop awake, toggled with one click. Like Amphetamine on
+macOS, with no settings: it is on until you turn it off.
 
-On KDE, closing the lid is handled by PowerDevil, not by logind, so `systemd-inhibit`
-does nothing there. The widget changes two settings in `powerdevilrc` for the AC, Battery
-and Low Battery profiles and asks PowerDevil to reload them, so they apply at once:
+While it is on:
 
-- "When laptop lid closed": Turn off screen while awake, Sleep otherwise.
-- "When inactive": Do nothing while awake. Turning it off removes the setting, so
-  Plasma's default comes back.
+- The laptop never sleeps from being idle, and the screen never dims, turns off or locks.
+- Closing the lid turns the screen off and nothing else: everything keeps running, and
+  the screen comes back when the lid opens.
+- If the battery drops to 10% while discharging, it turns itself off and lets the laptop
+  sleep, so a closed laptop is not drained flat.
 
-The screen still dims and turns off when idle; only sleep is held off.
+Turning it off gives back exactly what was there before.
 
-- Padlock with "zz": the laptop sleeps as usual, on lid close and when idle.
-- Crossed out: it stays awake. Closing the lid only turns the screen off; everything
-  keeps running and the screen comes back when the lid opens.
+- Padlock with "zz": the laptop sleeps as usual.
+- Crossed out: it is kept awake.
 
-A change made in System Settings → Power Management shows up in the widget within five
-seconds.
+## How it works
+
+Turning it on starts a user service, `cocaine.service`, running
+`package/contents/code/cocaine-awake.py`. The service:
+
+- takes the idle-sleep inhibition (`org.freedesktop.PowerManagement.Inhibit`) and the
+  screen one (`org.freedesktop.ScreenSaver`). Both belong to the process, so they go
+  away with it even if it is killed;
+- saves the "When laptop lid closed" action of the AC, Battery and Low Battery profiles in
+  `~/.local/state/cocaine/`, sets it to Do nothing, and turns the screen off and on itself
+  when UPower reports the lid closing and opening. On KDE the lid is handled by PowerDevil,
+  not logind, so no inhibition covers it;
+- on stop, puts the lid actions back as they were (removing them if they were unset).
+
+If the service is killed before it can clean up, the widget notices within five seconds
+and puts the lid actions back.
 
 ## Install
 
@@ -32,10 +45,12 @@ itself under Hardware.
 Upgrading the package removes it from the system tray for a moment, and Plasma may drop
 the entry: add it again if it goes missing.
 
+Needs Python 3 with PyGObject, `kscreen-doctor` (Wayland) and UPower.
+
 ## Command line
 
-`package/contents/code/lidctl.sh status|on|off|toggle` does the same from a terminal and
-prints `on` when the laptop is kept awake.
+`package/contents/code/cocaine.sh status|on|off|toggle` does the same from a terminal and
+prints `on` while the laptop is kept awake.
 
 ## License
 
