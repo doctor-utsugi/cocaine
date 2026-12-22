@@ -13,8 +13,11 @@ While it is on:
 
 Turning it off gives back exactly what was there before.
 
-- Padlock with "zz": the laptop sleeps as usual.
-- Crossed out: it is kept awake.
+- Moon: the laptop sleeps as usual.
+- Open eye: it is kept awake.
+
+The icons ship with the widget (`icons/`, installed into the hicolor theme), so they look
+the same whatever icon theme is in use.
 
 ## How it works
 

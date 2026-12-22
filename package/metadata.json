@@ -3,7 +3,7 @@
         "Id": "io.github.doctorutsugi.cocaine",
         "Name": "Cocaine",
         "Description": "One click to keep the laptop awake and the screen on",
-        "Icon": "system-suspend-inhibited",
+        "Icon": "cocaine-awake",
         "Category": "System Information",
         "Authors": [
             {

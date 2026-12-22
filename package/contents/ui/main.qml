@@ -11,7 +11,7 @@ PlasmoidItem {
 
     preferredRepresentation: compactRepresentation
     Plasmoid.status: PlasmaCore.Types.ActiveStatus
-    Plasmoid.icon: awake ? "system-suspend-inhibited" : "system-suspend-uninhibited"
+    Plasmoid.icon: awake ? "cocaine-awake" : "cocaine-asleep"
     toolTipMainText: awake ? "Awake: no sleep, screen stays on" : "Sleeps as usual"
     toolTipSubText: "Click to toggle"
 
